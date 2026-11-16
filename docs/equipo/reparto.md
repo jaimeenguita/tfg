@@ -1,84 +1,84 @@
 # TFG — Protocolo de equipo (Jaime · Adrián · Jorge)
 
-**Audience:** human teammates AND coding AI agents.  
+**Para:** compañeros y agentes de IA de programación.  
 **Repo:** https://github.com/jaimeenguita/tfg  
-**App name:** tfg · **Platform:** Android only · **Stack:** Flutter + Dart + Supabase  
+**App:** tfg · **Plataforma:** solo Android · **Stack:** Flutter + Dart + Supabase  
 
-## How an AI agent must use this pack
+## Cómo debe usar este pack un agente de IA
 
-1. Read **this file** first (global rules).
-2. Open **only** your owner brief PDF/MD (Adrián = B, Jorge = C, Jaime = A).
-3. Execute tasks in order: **P0 → P1 → P2**. Do not skip P0.
-4. Touch **only** owned paths. If a change needs another owner’s folder, STOP and document a request.
-5. Prefer small commits: `feat(scope): …` / `fix(scope): …` (English).
-6. Never hard-code Supabase service-role keys or commit `.env`.
-7. Phase 2 (Riot API, OCR/AI screenshots) is **out of scope** until humans say otherwise.
+1. Leer **este archivo** primero (reglas globales).
+2. Abrir **solo** el brief de su dueño (Adrián = B, Jorge = C, Jaime = A).
+3. Ejecutar tareas en orden: **P0 → P1 → P2**. No saltarse la P0.
+4. Tocar **solo** las rutas de su ownership. Si hace falta otra carpeta: PARAR y documentar la petición.
+5. Commits pequeños en inglés: `feat(scope): …` / `fix(scope): …`.
+6. Nunca hardcodear la service-role key de Supabase ni subir `.env`.
+7. Fase 2 (API Riot, OCR/IA de capturas) **fuera de alcance** hasta que lo diga el equipo.
 
-## People and ownership (do not reassign)
+## Personas y ownership (no reasignar)
 
-| ID | Person | Owns `lib/` | Owns DB tables |
+| ID | Persona | Dueño de `lib/` | Tablas BD |
 |---|---|---|---|
-| A | Jaime | `app/`, `shared/`, `features/auth/`, `features/profile/` | `profiles` + Auth providers |
+| A | Jaime | `app/`, `shared/`, `features/auth/`, `features/profile/` | `profiles` + Auth |
 | B | Adrián | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
 | C | Jorge | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
 
-Shared read-only: everyone may **read** `profiles` and `games` public fields. Only the owner **writes** schema/migrations for their tables.
+Lectura compartida: todos pueden **leer** campos públicos de `profiles` y `games`. Solo el dueño **escribe** el schema/migraciones de sus tablas.
 
-## Product rules (frozen MVP)
+## Reglas de producto (MVP congelado)
 
-- Multi-game: LoL, Valorant, EA FC, Fortnite, Rocket League. Reference UI game if needed: **LoL**.
-- Matchmaking: (1) LFG list + filters + chat · (2) automatic queue match.
-- Reviews: stars 1–5 + text; **recommended, not mandatory**.
-- Tournaments: **single-elimination brackets**.
+- Multi-juego: LoL, Valorant, EA FC, Fortnite, Rocket League. Si hace falta un juego de referencia en UI: **LoL**.
+- Matchmaking: (1) lista LFG + filtros + chat · (2) cola de emparejamiento automático.
+- Reseñas: estrellas 1–5 + texto; **recomendadas, no obligatorias**.
+- Torneos: **brackets de eliminación simple**.
 - Auth: email/password + Google (Jaime).
-- Supabase project credentials: **TODO** — use env names `SUPABASE_URL`, `SUPABASE_ANON_KEY` when available; until then use **local mocks**.
+- Credenciales Supabase: **TODO** — nombres de env `SUPABASE_URL`, `SUPABASE_ANON_KEY`; hasta entonces usar **mocks locales**.
 
-## Parallel work (start immediately)
+## Trabajo en paralelo (empezar ya)
 
-| Person | Start now (no Auth required) | Blocked until Jaime Auth |
+| Persona | Empezar ahora (sin Auth) | Bloqueado hasta Auth de Jaime |
 |---|---|---|
-| Adrián | LFG UI + models + filters with mock data; chat UI shell | Persist posts/messages to Supabase; Realtime |
-| Jorge | `games` seed + selector widget; tournament list/create UI with mocks | Persist tournaments; RLS; real `host_id` |
-| Jaime | Auth + `profiles` + app shell tabs | — |
+| Adrián | UI LFG + modelos + filtros con mock; shell de chat | Persistencia Supabase; Realtime |
+| Jorge | Seed `games` + selector; lista/crear torneo con mocks | Persistencia; RLS; `host_id` real |
+| Jaime | Auth + `profiles` + shell con tabs | — |
 
-**Critical path:** Jorge must publish **stable `game_id`s** ASAP (`lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`) so Adrián’s filters do not invent IDs.
+**Ruta crítica:** Jorge debe publicar **ids estables de juego** cuanto antes (`lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`) para que Adrián no invente ids en los filtros.
 
-## Git procedure (every feature)
+## Procedimiento Git (cada feature)
 
 ```bash
 git clone https://github.com/jaimeenguita/tfg.git
 cd tfg
 git checkout main && git pull
-git checkout -b feature/<a|b|c>-<short-topic>
+git checkout -b feature/<a|b|c>-<tema-corto>
 flutter pub get
-# ... implement owned files only ...
+# ... solo archivos propios ...
 flutter analyze
-git add <owned paths>
-git commit -m "feat(scope): short reason"
+git add <rutas propias>
+git commit -m "feat(scope): motivo corto"
 git push -u origin HEAD
 ```
 
-Branch examples: `feature/b-lfg-list`, `feature/c-games-seed`, `feature/a-auth-email`.
+Ejemplos: `feature/b-lfg-list`, `feature/c-games-seed`, `feature/a-auth-email`.
 
-## Cross-module contracts
+## Contratos entre módulos
 
 - **Profile (Jaime):** `id`, `displayName`, `avatarUrl`, `bio`, `favouriteGames[{gameId, rankLabel}]`.
-- **Games (Jorge):** stable string ids listed above; `maxTeamSize`.
-- **LFG (Adrián):** references `authorId` + `gameId`; opens chat by `conversationId`.
-- **Tournaments (Jorge):** `hostId` + `gameId` + bracket matches with `player1Id`/`player2Id`/`winnerId`.
+- **Games (Jorge):** ids de texto estables de arriba; `maxTeamSize`.
+- **LFG (Adrián):** `authorId` + `gameId`; abre chat con `conversationId`.
+- **Tournaments (Jorge):** `hostId` + `gameId` + matches con `player1Id`/`player2Id`/`winnerId`.
 - **Reviews (Adrián):** `reviewerId`, `revieweeId`, `rating`, `comment?`.
 
-## Definition of Done (any task)
+## Definition of Done (cualquier tarea)
 
-- [ ] Only owned files changed (or agreed exception noted in PR).
-- [ ] `flutter analyze` clean for touched code.
-- [ ] README in the feature folder updated if behaviour/rules changed.
-- [ ] No secrets in git.
-- [ ] Human or agent leaves a short note of what was done and what is next.
+- [ ] Solo archivos propios (o excepción acordada en el PR).
+- [ ] `flutter analyze` limpio en el código tocado.
+- [ ] README de la feature actualizado si cambian reglas.
+- [ ] Sin secrets en git.
+- [ ] Nota breve de qué se hizo y qué sigue.
 
-## Brief files
+## Archivos brief
 
-| Person | File |
+| Persona | Archivo |
 |---|---|
 | Adrián | `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` (+ `.md`) |
 | Jorge | `docs/equipo/TFG-Jorge-C-Torneos.pdf` (+ `.md`) |

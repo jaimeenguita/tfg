@@ -170,12 +170,12 @@ def build_pdf(md_path: Path, pdf_path: Path, cover_extra: str):
         author="TFG tfg",
     )
     story = [
-        Paragraph("TFG — AGENT BRIEF (Flutter + Supabase)", s["title"]),
+        Paragraph("TFG — BRIEF PARA AGENTE (Flutter + Supabase)", s["title"]),
         Paragraph(
             inline_md(
-                "INSTRUCTIONS FOR AI AGENTS: Follow P0 tasks in order. "
-                "Touch only owned paths. Read docs/equipo/reparto.md first. "
-                "No secrets in git. No Riot/OCR (phase 2)."
+                "INSTRUCCIONES PARA AGENTES DE IA: Sigue las tareas P0 en orden. "
+                "Toca solo las rutas de tu ownership. Lee primero docs/equipo/reparto.md. "
+                "Sin secrets en git. Sin Riot/OCR (fase 2)."
             ),
             s["meta"],
         ),
@@ -195,17 +195,17 @@ def main():
     build_pdf(
         ROOT / "companero-B-social-lfg.md",
         ROOT / "TFG-Adrian-B-Social-LFG.pdf",
-        "OWNER: Adrián (B) — LFG, chat, auto-match, reviews · START AT P0.1",
+        "DUEÑO: Adrián (B) — LFG, chat, match automático, reseñas · EMPEZAR EN P0.1",
     )
     build_pdf(
         ROOT / "companero-C-torneos.md",
         ROOT / "TFG-Jorge-C-Torneos.pdf",
-        "OWNER: Jorge (C) — games catalogue, tournaments, brackets · START AT P0.1 (game ids)",
+        "DUEÑO: Jorge (C) — catálogo de juegos, torneos, brackets · EMPEZAR EN P0.1 (ids de juego)",
     )
     build_pdf(
         ROOT / "jaime-A-nucleo.md",
         ROOT / "TFG-Jaime-A-Nucleo.pdf",
-        "OWNER: Jaime (A) — Auth, profile, shell, Supabase client · START AT P0.1",
+        "DUEÑO: Jaime (A) — Auth, perfil, shell, cliente Supabase · EMPEZAR EN P0.1",
     )
 
 

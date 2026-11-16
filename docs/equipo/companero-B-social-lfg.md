@@ -1,17 +1,17 @@
-# AGENT BRIEF — Adrián (B) · Social / LFG / Chat / Match / Reviews
+# BRIEF PARA AGENTE — Adrián (B) · Social / LFG / Chat / Match / Reseñas
 
-**Pass this entire document to the coding AI agent.**  
-**Human owner:** Adrián  
+**Pasa este documento completo al agente de IA de programación.**  
+**Dueño humano:** Adrián  
 **Repo:** https://github.com/jaimeenguita/tfg  
-**Also read first:** `docs/equipo/reparto.md`
+**Leer antes:** `docs/equipo/reparto.md`
 
 ---
 
-## 0. Agent identity and hard rules
+## 0. Identidad del agente y reglas duras
 
-You are implementing **module B** for the Flutter Android app `tfg`.
+Implementas el **módulo B** de la app Flutter Android `tfg`.
 
-**You MAY write only under:**
+**SOLO puedes escribir en:**
 
 ```
 lib/features/lfg/
@@ -20,123 +20,123 @@ lib/features/matchmaking/
 lib/features/reviews/
 ```
 
-**You MAY read (not rewrite ownership of):**
+**Puedes leer (sin apropiarte del ownership):**
 
 ```
-lib/features/profile/     # Jaime — consume public profile fields
-lib/features/games/       # Jorge — consume stable game ids
-lib/shared/               # Jaime — supabase client / theme when present
-lib/app/                  # Jaime — register routes only if Jaime left hooks; prefer feature-local navigation until shell exists
+lib/features/profile/     # Jaime — campos públicos de perfil
+lib/features/games/       # Jorge — ids estables de juegos
+lib/shared/               # Jaime — cliente supabase / tema si existe
+lib/app/                  # Jaime — rutas si dejó hooks; si no, navegación local de la feature
 ```
 
-**You MUST NOT:**
+**NO debes:**
 
-- Edit `features/auth/`, `features/profile/` schema, `features/tournaments/`, or Jorge’s `games` seed source of truth.
-- Invent permanent `game_id` strings. Use Jorge’s ids: `lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`. If Jorge’s seed is missing, create a **temporary local const** in your feature and mark `// TODO(adrian): replace with games catalogue from Jorge`.
-- Implement Riot API, OCR, iOS, or ban systems.
-- Commit secrets, service-role keys, or `.env` files.
-- Reorder or skip **P0** tasks.
+- Editar `features/auth/`, el schema de `features/profile/`, `features/tournaments/` ni el catálogo fuente de Jorge.
+- Inventar `game_id` permanentes. Usa: `lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`. Si Jorge aún no tiene seed: const temporal en tu feature con `// TODO(adrian): sustituir por catálogo de Jorge`.
+- Implementar Riot API, OCR, iOS ni sistemas de ban.
+- Subir secrets, service-role keys ni `.env`.
+- Reordenar o saltarte las tareas **P0**.
 
-**Language:** code/comments/commits in **English**; user-facing UI strings may be Spanish.
+**Idioma:** código/comentarios/commits en **inglés**; textos de UI en **español**.
 
 ---
 
-## 1. Goal of your module
+## 1. Objetivo del módulo
 
-Players can (1) publish/find LFG posts with filters, (2) chat with interested players, (3) use a simple automatic matchmaking queue, (4) leave optional star+text reviews.
+Que los jugadores puedan: (1) publicar/buscar anuncios LFG con filtros, (2) chatear, (3) usar una cola de match automático simple, (4) dejar reseñas opcionales (estrellas + texto).
 
 ---
 
-## 2. Procedure (do this every session)
+## 2. Procedimiento (cada sesión)
 
 1. `git checkout main && git pull`
-2. `git checkout -b feature/b-<topic>` (one topic per branch)
+2. `git checkout -b feature/b-<tema>` (un tema por rama)
 3. `flutter pub get`
-4. Implement **next unfinished P0 task** below (then P1, then P2)
+4. Implementar la **siguiente tarea P0 pendiente** (luego P1, luego P2)
 5. `flutter analyze`
-6. Commit only your paths: `feat(lfg): …` / `feat(chat): …` / etc.
-7. Push branch; open PR or ask Adrián to merge after review
-8. Update the checklist in this file’s spirit (mark done in PR description)
+6. Commit solo de tus rutas: `feat(lfg): …` / `feat(chat): …` / etc.
+7. Push; PR o merge tras revisión de Adrián
+8. Indicar en la descripción del PR qué ítems de la checklist quedan hechos
 
-If Auth/Supabase is not ready: **use in-memory or local mock repositories** behind a clear interface (`LfgRepository`, etc.) so swapping to Supabase later is one class change.
-
----
-
-## 3. DO FIRST — P0 (immediate, unblocks demo)
-
-Execute in this exact order. Each task = one branch when possible.
-
-### P0.1 — Feature skeletons + README contracts
-
-- Create folder structure under each owned feature: `data/`, `domain/`, `presentation/` (empty placeholders OK).
-- In `lib/features/lfg/README.md` document: filters, post fields, status `open|closed`.
-- Acceptance: folders exist; READMEs state ownership = Adrián.
-
-### P0.2 — Domain models (pure Dart)
-
-- Models: `LfgPost`, `Conversation`, `ChatMessage`, `MatchQueueEntry`, `Review`.
-- Fields must match section 5 (even if not persisted yet).
-- Acceptance: models compile; no Flutter UI required.
-
-### P0.3 — LFG list + filters UI with mock data
-
-- Screen: list of LFG posts (mock 5–10 items across games).
-- Filters: `gameId`, `rankLabel` (text), `roleLabel` (text), status open.
-- Empty / loading / error widgets.
-- Acceptance: runs on Android emulator; filters change visible list; **no Supabase required**.
-
-### P0.4 — Create LFG post UI (mock save)
-
-- Form: game (dropdown using Jorge ids), rank, role, message, slotsNeeded.
-- Save into mock repository; appears in list.
-- Acceptance: create → list updates in session.
-
-### P0.5 — Chat UI shell (mock thread)
-
-- From LFG detail: “Contactar” opens a conversation screen.
-- Show mock messages; send appends locally.
-- Acceptance: navigate LFG → chat → send message locally.
-
-**Stop and sync after P0:** demo to Jaime/Jorge. Then continue P1 when Auth exists or keep mocking.
+Si Auth/Supabase no está listo: **repositorios mock en memoria** detrás de interfaces (`LfgRepository`, etc.) para poder cambiar a Supabase cambiando una clase.
 
 ---
 
-## 4. P1 — Wire to real backend (after Jaime Auth + Supabase keys)
+## 3. HACER YA — P0 (inmediato, desbloquea demo)
 
-### P1.1 — Supabase repositories
+Ejecutar en este orden exacto. Una rama por tarea si es posible.
 
-- Replace mocks with Supabase implementations for `lfg_posts`, chat tables.
-- Use anon key via shared client from `lib/shared/` if Jaime added it; otherwise inject client in your `data/` layer without hard-coding secrets (`String.fromEnvironment` / dotenv ignored by git).
+### P0.1 — Esqueletos de features + contratos en README
 
-### P1.2 — Realtime or polling messages
+- Crear bajo cada feature propia: `data/`, `domain/`, `presentation/` (placeholders OK).
+- En `lib/features/lfg/README.md`: filtros, campos del post, estado `open|closed`.
+- Hecho si: existen carpetas; READMEs indican dueño = Adrián.
 
-- Prefer Supabase Realtime on `messages`; fallback: poll every few seconds.
+### P0.2 — Modelos de dominio (Dart puro)
 
-### P1.3 — Reviews
+- Modelos: `LfgPost`, `Conversation`, `ChatMessage`, `MatchQueueEntry`, `Review`.
+- Campos alineados con la sección 5 (aunque aún no haya persistencia).
+- Hecho si: compilan; no hace falta UI.
 
-- Form: rating 1–5 + optional comment; CTA “recommended”, never blocking.
-- Show list on someone else’s profile **via a widget** Jaime can embed, or a route `/reviews/:userId`.
-- Prevent obvious spam: one review per pair per day (document rule).
+### P0.3 — UI lista LFG + filtros con datos mock
 
-### P1.4 — Automatic matchmaking v1
+- Pantalla lista (5–10 posts mock de varios juegos).
+- Filtros: `gameId`, `rankLabel` (texto), `roleLabel` (texto), estado open.
+- Estados vacío / carga / error.
+- Hecho si: corre en emulador Android; los filtros cambian la lista; **sin Supabase**.
 
-- Screen: pick game + rank + role → join `match_queue`.
-- Matching rule (document in README): same `gameId`, same or adjacent rank label (define simple map or exact match for v1), FIFO.
-- On match: create conversation + members; remove/cancel queue rows.
-- Cancel queue button.
+### P0.4 — UI crear post LFG (guardado mock)
+
+- Formulario: juego (dropdown con ids de Jorge), rango, rol, mensaje, slotsNeeded.
+- Guardar en repo mock; aparece en la lista.
+- Hecho si: crear → la lista se actualiza en la sesión.
+
+### P0.5 — Shell de chat (hilo mock)
+
+- Desde detalle LFG: “Contactar” abre conversación.
+- Mensajes mock; enviar añade en local.
+- Hecho si: LFG → chat → enviar mensaje en local.
+
+**Parar y sincronizar tras P0:** demo a Jaime/Jorge. Luego P1 cuando exista Auth, o seguir con mocks.
 
 ---
 
-## 5. P2 — Hardening
+## 4. P1 — Backend real (tras Auth de Jaime + keys Supabase)
 
-- Pull-to-refresh, pagination if needed.
-- Close/archive own LFG posts.
-- Basic validation + user-visible errors in Spanish.
-- Unit tests for filter logic and match rule (optional but valuable).
+### P1.1 — Repositorios Supabase
+
+- Sustituir mocks para `lfg_posts` y tablas de chat.
+- Cliente compartido de `lib/shared/` si Jaime lo añadió; si no, inyectar sin hardcodear secrets (`String.fromEnvironment` / dotenv ignorado por git).
+
+### P1.2 — Mensajes Realtime o polling
+
+- Preferir Realtime en `messages`; alternativa: poll cada pocos segundos.
+
+### P1.3 — Reseñas
+
+- Formulario: 1–5 estrellas + comentario opcional; CTA “recomendado”, nunca bloqueante.
+- Lista en perfil ajeno: widget embebible o ruta `/reviews/:userId`.
+- Anti-spam básico: una reseña por pareja y día (documentar).
+
+### P1.4 — Match automático v1
+
+- Pantalla: juego + rango + rol → entrar en `match_queue`.
+- Regla (documentar en README): mismo `gameId`, rango igual o adyacente (o exacto en v1), FIFO.
+- Al emparejar: crear conversación + miembros; cerrar filas de cola.
+- Botón cancelar cola.
 
 ---
 
-## 6. Data model (your tables — propose migration SQL in `supabase/` only for YOUR tables, or give Jaime the SQL)
+## 5. P2 — Endurecimiento
+
+- Pull-to-refresh, paginación si hace falta.
+- Cerrar/archivar posts propios.
+- Validación + errores visibles en español.
+- Tests unitarios de filtros y regla de match (valioso, opcional).
+
+---
+
+## 6. Modelo de datos (tus tablas)
 
 ### `lfg_posts`
 
@@ -148,7 +148,7 @@ Execute in this exact order. Each task = one branch when possible.
 
 ### `conversation_members`
 
-`conversation_id uuid`, `user_id uuid` (unique pair)
+`conversation_id uuid`, `user_id uuid` (par único)
 
 ### `messages`
 
@@ -162,43 +162,43 @@ Execute in this exact order. Each task = one branch when possible.
 
 `id uuid PK`, `reviewer_id uuid`, `reviewee_id uuid`, `rating int 1..5`, `comment text?`, `created_at timestamptz`
 
-**RLS intent:** users insert/update own rows; read what the product needs; never disable RLS.
+**RLS:** cada usuario inserta/actualiza lo suyo; lectura según producto; nunca desactivar RLS.
 
 ---
 
-## 7. Dependencies
+## 7. Dependencias
 
-| Need | From | If missing |
+| Necesitas | De | Si falta |
 |---|---|---|
-| Login session / `user id` | Jaime | Mock `currentUserId = 'local-adrian-dev'` |
-| Avatar/name | Jaime `profiles` | Show placeholder |
-| Stable `game_id` | Jorge | Temp const + TODO |
-| Tournament review deep-link | Jorge | Out of MVP B |
+| Sesión / `user id` | Jaime | Mock `currentUserId = 'local-adrian-dev'` |
+| Avatar/nombre | Jaime `profiles` | Placeholder |
+| `game_id` estable | Jorge | Const temporal + TODO |
+| Reseña post-torneo | Jorge | Fuera del MVP B |
 
-| You deliver | To |
+| Entregas | A |
 |---|---|
-| LFG + chat + match + reviews working (mock then real) | Team demo |
-| Embeddable reviews list API/widget | Jaime profile screen |
+| LFG + chat + match + reseñas (mock → real) | Demo de equipo |
+| Widget/API lista de reseñas | Pantalla perfil de Jaime |
 
 ---
 
-## 8. Definition of Done — module B MVP
+## 8. Definition of Done — MVP módulo B
 
-- [ ] P0.1–P0.5 done and demoable offline/mock.
-- [ ] User A creates LFG; user B filters and opens chat (real or two-mock-users story).
-- [ ] Auto-match creates a conversation for two waiting users (P1).
-- [ ] Review stars+text can be submitted and listed (P1).
-- [ ] `flutter analyze` clean on your folders.
-- [ ] Feature READMEs describe filters + match rule.
-
----
-
-## 9. Out of scope (reject if asked by agent drift)
-
-Riot stats, OCR screenshots, tournament brackets, Auth UI, editing Jorge’s game catalogue, iOS.
+- [ ] P0.1–P0.5 hechos y demostrables con mock.
+- [ ] Usuario A crea LFG; B filtra y abre chat (real o historia con dos users mock).
+- [ ] Auto-match crea conversación (P1).
+- [ ] Reseña estrellas+texto se envía y lista (P1).
+- [ ] `flutter analyze` limpio en tus carpetas.
+- [ ] READMEs de feature describen filtros + regla de match.
 
 ---
 
-## 10. Suggested first agent command (copy-paste)
+## 9. Fuera de alcance
 
-> Implement Adrián module B P0.1 then P0.2 then P0.3 for repo tfg. Follow `docs/equipo/companero-B-social-lfg.md` strictly. Only touch `lib/features/lfg|chat|matchmaking|reviews`. Use mock data. Run `flutter analyze`. Commit with `feat(lfg): …`.
+Riot, OCR, brackets de torneo, UI de Auth, editar catálogo de Jorge, iOS.
+
+---
+
+## 10. Primer prompt para el agente (copiar/pegar)
+
+> Implementa el módulo B de Adrián P0.1, luego P0.2, luego P0.3 del repo tfg. Sigue `docs/equipo/companero-B-social-lfg.md` al pie de la letra. Solo toca `lib/features/lfg|chat|matchmaking|reviews`. Usa datos mock. Ejecuta `flutter analyze`. Commit con `feat(lfg): …`.

@@ -1,146 +1,146 @@
-# AGENT BRIEF — Jorge (C) · Games / Tournaments / Brackets
+# BRIEF PARA AGENTE — Jorge (C) · Juegos / Torneos / Brackets
 
-**Pass this entire document to the coding AI agent.**  
-**Human owner:** Jorge  
+**Pasa este documento completo al agente de IA de programación.**  
+**Dueño humano:** Jorge  
 **Repo:** https://github.com/jaimeenguita/tfg  
-**Also read first:** `docs/equipo/reparto.md`
+**Leer antes:** `docs/equipo/reparto.md`
 
 ---
 
-## 0. Agent identity and hard rules
+## 0. Identidad del agente y reglas duras
 
-You are implementing **module C** for the Flutter Android app `tfg`.
+Implementas el **módulo C** de la app Flutter Android `tfg`.
 
-**You MAY write only under:**
+**SOLO puedes escribir en:**
 
 ```
 lib/features/games/
 lib/features/tournaments/
 ```
 
-**You MAY read (not take ownership of):**
+**Puedes leer (sin ownership):**
 
 ```
-lib/features/profile/   # Jaime — show host/player names
-lib/shared/             # Jaime — theme / supabase client when present
-lib/app/                # Jaime — route hooks if provided
+lib/features/profile/   # Jaime — nombres de host/jugadores
+lib/shared/             # Jaime — tema / cliente supabase si existe
+lib/app/                # Jaime — hooks de rutas si existen
 ```
 
-**You MUST NOT:**
+**NO debes:**
 
-- Edit Auth, Profile schema, LFG, chat, matchmaking, or reviews.
-- Implement Riot API, OCR/AI screenshot verification, or ban pipelines (leave `// TODO(phase2): …` only).
-- Change Adrián’s LFG tables.
-- Commit secrets or `.env`.
-- Skip **P0** — especially the games seed (Adrián is blocked without stable ids).
+- Editar Auth, schema de Profile, LFG, chat, matchmaking ni reseñas.
+- Implementar Riot API, OCR/IA de capturas ni bans (solo `// TODO(phase2): …`).
+- Cambiar tablas de Adrián.
+- Subir secrets o `.env`.
+- Saltarte la **P0** — sobre todo el seed de juegos (Adrián depende de ids estables).
 
-**Language:** code/comments/commits in **English**; UI strings may be Spanish.
+**Idioma:** código/comentarios/commits en **inglés**; UI en **español**.
 
 ---
 
-## 1. Goal of your module
+## 1. Objetivo del módulo
 
-(1) Single source of truth for supported games. (2) Create/list/join tournaments. (3) Generate and play out **single-elimination brackets** until a champion.
+(1) Fuente única de juegos soportados. (2) Crear/listar/unirse a torneos. (3) Generar y jugar **brackets de eliminación simple** hasta un campeón.
 
 ---
 
-## 2. Procedure (every session)
+## 2. Procedimiento (cada sesión)
 
 1. `git checkout main && git pull`
-2. `git checkout -b feature/c-<topic>`
+2. `git checkout -b feature/c-<tema>`
 3. `flutter pub get`
-4. Next unfinished **P0** task (then P1, P2)
+4. Siguiente tarea **P0** pendiente (luego P1, P2)
 5. `flutter analyze`
-6. Commit owned paths only: `feat(games): …` / `feat(tournaments): …`
-7. Push; PR / human merge
-8. After P0.1, **notify Adrián** that game ids are stable
+6. Commit solo rutas propias: `feat(games): …` / `feat(tournaments): …`
+7. Push; PR / merge humano
+8. Tras P0.1, **avisar a Adrián** de que los game ids están congelados
 
-Until Auth/Supabase exists: mock repositories behind interfaces (`GamesRepository`, `TournamentRepository`).
+Sin Auth/Supabase: mocks detrás de interfaces (`GamesRepository`, `TournamentRepository`).
 
 ---
 
-## 3. DO FIRST — P0 (immediate)
+## 3. HACER YA — P0 (inmediato)
 
-### P0.1 — Games seed + stable IDs (**highest priority for the whole team**)
+### P0.1 — Seed de juegos + IDs estables (**máxima prioridad del equipo**)
 
-Create catalogue with **exactly** these ids (do not rename):
+Catálogo con **exactamente** estos ids (no renombrar):
 
-| `id` | `name` | `maxTeamSize` (MVP hint) |
+| `id` | `name` | `maxTeamSize` (pista MVP) |
 |---|---|---|
 | `lol` | League of Legends | 5 |
 | `valorant` | Valorant | 5 |
-| `ea_fc` | EA FC | 1 or 11 (pick one; document) |
+| `ea_fc` | EA FC | 1 u 11 (elige uno; documenta) |
 | `fortnite` | Fortnite | 4 |
 | `rocket_league` | Rocket League | 3 |
 
-- Put seed in `lib/features/games/` (const list + optional later Supabase sync).
-- Export a simple `Game` model + `GamesRepository` / `getGames()`.
-- Acceptance: Adrián can import your games list (or copy ids safely). Document ids in `lib/features/games/README.md`.
+- Seed en `lib/features/games/` (lista const + sync Supabase opcional después).
+- Exportar modelo `Game` + `GamesRepository` / `getGames()`.
+- Hecho si: Adrián puede importar tu lista (o copiar ids con seguridad). Documentar en `lib/features/games/README.md`.
 
-### P0.2 — Game selector widget
+### P0.2 — Widget selector de juego
 
-- Reusable widget: dropdown or bottom sheet to pick a game (icon optional).
-- Acceptance: usable from a demo screen inside `features/games/` or tournaments create form.
+- Dropdown o bottom sheet reutilizable (icono opcional).
+- Hecho si: usable desde demo en `features/games/` o formulario crear torneo.
 
-### P0.3 — Tournament domain models
+### P0.3 — Modelos de dominio de torneo
 
-- Models: `Tournament`, `TournamentPlayer`, `BracketMatch`.
-- Status enum/strings: `open` | `in_progress` | `finished` | `cancelled`.
+- Modelos: `Tournament`, `TournamentPlayer`, `BracketMatch`.
+- Estados: `open` | `in_progress` | `finished` | `cancelled`.
 - `bracketSize`: 4 | 8 | 16.
-- Acceptance: compiles; documented in README.
+- Hecho si: compilan; documentados en README.
 
-### P0.4 — Tournament list + create + join (mock)
+### P0.4 — Lista + crear + unirse a torneo (mock)
 
-- List tournaments (filter by game + status).
-- Create: title, game, bracketSize, description.
-- Join / leave while `open` (mock current user id if no Auth).
-- Detail screen: roster + status.
-- Acceptance: full flow works with mocks on emulator.
+- Lista (filtro juego + estado).
+- Crear: título, juego, bracketSize, descripción.
+- Unirse / salir mientras `open` (user id mock si no hay Auth).
+- Detalle: inscritos + estado.
+- Hecho si: flujo completo con mocks en emulador.
 
-### P0.5 — Bracket generator + UI (mock)
+### P0.5 — Generador de bracket + UI (mock)
 
-- When host starts tournament (`open` → `in_progress`): build round-1 matches.
-- Rules: single elimination; pad to `bracketSize` with **byes**; document seeding (registration order OR shuffle — pick one and write it in README).
-- Mobile-friendly bracket view (horizontal scroll OK).
-- Host sets match winner → winner advances.
-- Finish tournament → show champion.
-- Acceptance: play a size-4 mock tournament end-to-end.
+- Al iniciar (`open` → `in_progress`): generar partidos round 1.
+- Reglas: eliminación simple; rellenar hasta `bracketSize` con **byes**; documentar seeding (orden de inscripción O shuffle — elige uno y escríbelo en README).
+- Vista de bracket usable en móvil (scroll horizontal OK).
+- Host marca ganador → avanza.
+- Cerrar torneo → mostrar campeón.
+- Hecho si: torneo mock tamaño 4 completo de punta a punta.
 
-**Stop and sync after P0:** demo brackets; confirm Adrián uses your game ids.
-
----
-
-## 4. P1 — Supabase persistence (after Jaime Auth + keys)
-
-### P1.1 — Migrations for your tables only
-
-- Implement SQL for `games`, `tournaments`, `tournament_players`, `bracket_matches` (section 6).
-- Seed `games` rows to match P0.1 ids.
-- RLS: public read for active games/open tournaments; writes constrained to host/player as designed.
-
-### P1.2 — Repositories → Supabase
-
-- Swap mocks; keep the same interfaces.
-- `host_id` / `user_id` from real Auth session.
-
-### P1.3 — Start tournament safety
-
-- Only host can start.
-- Refuse start if player count is 0; allow start with fewer than `bracketSize` via byes.
+**Parar y sincronizar tras P0:** demo de brackets; confirmar que Adrián usa tus ids.
 
 ---
 
-## 5. P2 — Hardening
+## 4. P1 — Persistencia Supabase (tras Auth de Jaime + keys)
 
-- Cancel tournament (host).
-- Better empty states / errors (Spanish UI).
-- Prevent editing finished brackets.
-- Optional: export bracket state as readable summary for TFG memory screenshots.
-- Leave stubs only: `// TODO(phase2): OCR verify result screenshot`
+### P1.1 — Migraciones solo de tus tablas
+
+- SQL de `games`, `tournaments`, `tournament_players`, `bracket_matches` (sección 6).
+- Seed de `games` con los ids de P0.1.
+- RLS: lectura pública de juegos activos/torneos abiertos; escrituras acotadas a host/jugador.
+
+### P1.2 — Repositorios → Supabase
+
+- Sustituir mocks; mismas interfaces.
+- `host_id` / `user_id` de sesión real.
+
+### P1.3 — Seguridad al iniciar torneo
+
+- Solo el host inicia.
+- Rechazar si 0 jugadores; permitir menos que `bracketSize` con byes.
 
 ---
 
-## 6. Data model (your tables)
+## 5. P2 — Endurecimiento
+
+- Cancelar torneo (host).
+- Mejores vacíos/errores (UI en español).
+- No editar brackets terminados.
+- Opcional: resumen legible del bracket para capturas de la memoria TFG.
+- Solo stubs: `// TODO(phase2): OCR verify result screenshot`
+
+---
+
+## 6. Modelo de datos (tus tablas)
 
 ### `games`
 
@@ -160,51 +160,51 @@ Create catalogue with **exactly** these ids (do not rename):
 
 ---
 
-## 7. Bracket algorithm (MVP — implement exactly)
+## 7. Algoritmo de bracket (MVP — implementar tal cual)
 
-1. Single elimination only.
+1. Solo eliminación simple.
 2. `bracket_size` ∈ {4, 8, 16}.
-3. On start: take joined players (order = join time OR shuffle — document). If `count < bracket_size`, remaining slots are byes (`null` opponent → auto-advance).
-4. Round numbering: `1` = first round, then `2`, … until one match crowns champion.
-5. Setting `winner_id` on a match fills the parent slot; when final has winner → tournament `finished`.
+3. Al iniciar: jugadores (orden = join time O shuffle — documentar). Si `count < bracket_size`, el resto son byes (`null` → auto-avance).
+4. Rondas: `1` = primera, luego `2`, … hasta campeón.
+5. `winner_id` rellena el siguiente slot; final con ganador → torneo `finished`.
 
-Pseudo-check for agents: write a pure Dart function `List<BracketMatch> generateBracket({required List<String> playerIds, required int bracketSize})` with unit tests if possible.
+Para agentes: función pura Dart `List<BracketMatch> generateBracket({required List<String> playerIds, required int bracketSize})` + tests si es posible.
 
 ---
 
-## 8. Dependencies
+## 8. Dependencias
 
-| Need | From | If missing |
+| Necesitas | De | Si falta |
 |---|---|---|
 | Auth user id | Jaime | Mock `local-jorge-dev` |
-| Display names | Jaime profiles | Placeholders |
-| Reviews after match | Adrián | Not required for C MVP |
+| Nombres | Jaime profiles | Placeholders |
+| Reseñas post-partido | Adrián | No bloquea MVP C |
 
-| You deliver | To |
+| Entregas | A |
 |---|---|
-| **Stable game ids + catalogue (P0.1)** | Adrián filters / whole app |
-| Game selector widget | Adrián + Jaime |
-| Bracket tournament MVP | Team demo / TFG memory |
+| **Ids de juego estables + catálogo (P0.1)** | Filtros de Adrián / app entera |
+| Widget selector | Adrián + Jaime |
+| Torneo con bracket MVP | Demo / memoria TFG |
 
 ---
 
-## 9. Definition of Done — module C MVP
+## 9. Definition of Done — MVP módulo C
 
-- [ ] P0.1 shipped and documented (ids frozen).
-- [ ] Create/list/join tournament (mock then real).
-- [ ] Size 4 or 8 bracket completable to champion.
-- [ ] `flutter analyze` clean on your folders.
-- [ ] `lib/features/tournaments/README.md` states bracket rules + statuses.
-- [ ] No Riot/OCR implementation (stubs only).
-
----
-
-## 10. Out of scope
-
-LFG/chat/reviews/Auth UI, Riot, OCR bans, iOS, redesigning Adrián’s schema.
+- [ ] P0.1 publicado y documentado (ids congelados).
+- [ ] Crear/listar/unirse (mock y luego real).
+- [ ] Bracket 4 u 8 completable hasta campeón.
+- [ ] `flutter analyze` limpio en tus carpetas.
+- [ ] `lib/features/tournaments/README.md` con reglas y estados.
+- [ ] Sin Riot/OCR (solo stubs).
 
 ---
 
-## 11. Suggested first agent command (copy-paste)
+## 10. Fuera de alcance
 
-> Implement Jorge module C P0.1 then P0.2 for repo tfg. Follow `docs/equipo/companero-C-torneos.md` strictly. Only touch `lib/features/games` and later tournaments. Freeze game ids lol/valorant/ea_fc/fortnite/rocket_league. Run `flutter analyze`. Commit with `feat(games): …`.
+LFG/chat/reseñas/Auth UI, Riot, OCR, iOS, schema de Adrián.
+
+---
+
+## 11. Primer prompt para el agente (copiar/pegar)
+
+> Implementa el módulo C de Jorge P0.1 y luego P0.2 del repo tfg. Sigue `docs/equipo/companero-C-torneos.md` al pie de la letra. Solo toca `lib/features/games` (y después tournaments). Congela ids lol/valorant/ea_fc/fortnite/rocket_league. Ejecuta `flutter analyze`. Commit con `feat(games): …`.
