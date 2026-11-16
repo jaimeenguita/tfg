@@ -170,7 +170,15 @@ def build_pdf(md_path: Path, pdf_path: Path, cover_extra: str):
         author="TFG tfg",
     )
     story = [
-        Paragraph("TFG — App competitiva (Flutter + Supabase)", s["title"]),
+        Paragraph("TFG — AGENT BRIEF (Flutter + Supabase)", s["title"]),
+        Paragraph(
+            inline_md(
+                "INSTRUCTIONS FOR AI AGENTS: Follow P0 tasks in order. "
+                "Touch only owned paths. Read docs/equipo/reparto.md first. "
+                "No secrets in git. No Riot/OCR (phase 2)."
+            ),
+            s["meta"],
+        ),
         Paragraph(inline_md(cover_extra), s["meta"]),
         Paragraph(
             inline_md("Repo: https://github.com/jaimeenguita/tfg"),
@@ -187,17 +195,17 @@ def main():
     build_pdf(
         ROOT / "companero-B-social-lfg.md",
         ROOT / "TFG-Adrian-B-Social-LFG.pdf",
-        "Adrián (B) — LFG, chat, match automático, reseñas",
+        "OWNER: Adrián (B) — LFG, chat, auto-match, reviews · START AT P0.1",
     )
     build_pdf(
         ROOT / "companero-C-torneos.md",
         ROOT / "TFG-Jorge-C-Torneos.pdf",
-        "Jorge (C) — Catálogo de juegos, torneos y brackets",
+        "OWNER: Jorge (C) — games catalogue, tournaments, brackets · START AT P0.1 (game ids)",
     )
     build_pdf(
         ROOT / "jaime-A-nucleo.md",
         ROOT / "TFG-Jaime-A-Nucleo.pdf",
-        "Integrante A (Jaime) — Núcleo: Auth, Profile, shell, Supabase",
+        "OWNER: Jaime (A) — Auth, profile, shell, Supabase client · START AT P0.1",
     )
 
 

@@ -1,76 +1,114 @@
-# TFG — Guía integrante A · Núcleo (Jaime)
+# AGENT BRIEF — Jaime (A) · Core / Auth / Profile / Shell
 
-**Rol:** Plataforma / Auth / Profile / shell de la app  
-**App:** tfg · Flutter Android + Supabase  
+**Pass this entire document to the coding AI agent.**  
+**Human owner:** Jaime  
 **Repo:** https://github.com/jaimeenguita/tfg  
-
-Adrián (B) y Jorge (C) dependen de tu base. Prioriza desbloquearles.
-
----
-
-## 1. Tu responsabilidad
-
-1. Proyecto Flutter (Android), tema, navegación (tabs/routes).
-2. Cliente Supabase + env (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) sin secrets en git.
-3. Auth: email/password + Google.
-4. Profile: avatar, bio, juegos favoritos + rango manual (MVP).
-5. Tabla `profiles` + RLS base; coordinación de migraciones.
-6. Contratos públicos para Adrián y Jorge (modelos de perfil).
-7. Mantener `CLAUDE.md` y convenciones de ramas.
-
-Fuera de tu ownership diario: LFG/chat/reviews (B), torneos/brackets (C). Sí revisas PRs que toquen `shared/` o Auth.
+**Also read first:** `docs/equipo/reparto.md`
 
 ---
 
-## 2. Carpetas
+## 0. Agent identity and hard rules
+
+You are implementing **module A** (platform core) for Flutter Android app `tfg`.
+
+**You MAY write under:**
 
 ```
 lib/app/
 lib/shared/
 lib/features/auth/
 lib/features/profile/
+lib/main.dart
+pubspec.yaml   # only for shared deps (supabase_flutter, googlesignin, etc.)
 ```
 
----
+**You MUST NOT implement:** LFG, chat, matchmaking, reviews, tournaments, brackets, Riot, OCR.  
+You **MAY** add empty tab/routes placeholders that navigate to Adrián/Jorge entry widgets when they exist.
 
-## 3. Checklist MVP A
-
-- [ ] `flutter create` + Android run OK
-- [ ] Login / registro email
-- [ ] Google sign-in (config Android + Supabase provider)
-- [ ] Pantalla perfil propia (editar)
-- [ ] Ver perfil ajeno (mínimo: nombre, avatar, bio, juegos)
-- [ ] Shell con rutas/tabs hacia módulos de Adrián y Jorge (placeholders OK)
-- [ ] Documentar cómo B/C leen `profiles`
+**Secrets:** never commit real keys. Use `SUPABASE_URL` + `SUPABASE_ANON_KEY` via `--dart-define` or gitignored `.env`. Supabase project id is still **TODO** until humans provide it — scaffold client behind a config class.
 
 ---
 
-## 4. Tabla `profiles` (propuesta)
+## 1. Goal
 
-| Columna | Tipo |
+Unlock Adrián and Jorge: working Auth session, `profiles` row, app shell, shared Supabase client, theme tokens.
+
+---
+
+## 2. Procedure
+
+1. `git checkout main && git pull`
+2. `git checkout -b feature/a-<topic>`
+3. Implement next **P0** task
+4. `flutter analyze`
+5. `feat(auth): …` / `feat(profile): …` commits
+6. Push / PR
+
+---
+
+## 3. DO FIRST — P0
+
+### P0.1 — App shell + theme skeleton
+
+- Move `MaterialApp` into `lib/app/`.
+- Basic theme (colours/typography tokens in `lib/shared/theme/`).
+- Bottom nav or drawer with tabs: **Home/Profile**, **LFG** (placeholder), **Torneos** (placeholder).
+- Acceptance: app runs; placeholders visible.
+
+### P0.2 — Config + Supabase client stub
+
+- `AppConfig` reading `SUPABASE_URL` / `SUPABASE_ANON_KEY` from environment.
+- Initialize Supabase only when values present; otherwise show a clear “config missing” path for local UI work.
+- Acceptance: no hard-coded keys in repo.
+
+### P0.3 — Email/password Auth UI + session gate
+
+- Sign up / sign in / sign out screens.
+- Gate: logged-out → auth; logged-in → shell.
+- Acceptance: flow works against Supabase when keys exist; otherwise document manual test steps.
+
+### P0.4 — Google Sign-In
+
+- Wire Google provider with Supabase (Android SHA config is human ops — document checklist in README).
+- Acceptance: code path present; README lists Android console steps.
+
+### P0.5 — Profiles
+
+- Table contract: `id` (= auth user), `display_name`, `avatar_url?`, `bio?`, `favourite_games` jsonb `[{gameId, rankLabel}]`, timestamps.
+- Create profile on first login; edit own profile screen.
+- Public read model for Adrián/Jorge (`ProfileSummary`).
+- Acceptance: edit + view own profile; favourite games use Jorge’s ids when catalogue exists.
+
+---
+
+## 4. P1
+
+- Avatar upload to Supabase Storage (optional MVP+).
+- Deep link hooks / typed routes for Adrián reviews embed and Jorge tournament detail.
+- RLS policies for `profiles` reviewed and documented.
+
+---
+
+## 5. Deliverables that unblock the team
+
+| Deliverable | Unlocks |
 |---|---|
-| id | uuid PK (= auth.users.id) |
-| display_name | text |
-| avatar_url | text nullable |
-| bio | text nullable |
-| favourite_games | jsonb (lista `{game_id, rank_label}`) |
-| created_at / updated_at | timestamptz |
-
-RLS: cada user CRUD su fila; lectura pública de campos de perfil necesarios para LFG/torneos.
+| Shell tabs | Adrián/Jorge navigation |
+| Session `user.id` | All writes |
+| `ProfileSummary` | LFG cards, tournament roster |
+| Shared Supabase client | Their P1 persistence |
 
 ---
 
-## 5. Desbloqueos para el equipo
+## 6. Definition of Done — module A MVP
 
-| Entrega | Para quién |
-|---|---|
-| Auth estable + sesión | Adrián y Jorge |
-| Seed/contrato de perfil | Adrián y Jorge |
-| Tab placeholders LFG / Torneos | Adrián y Jorge pueden mergear UI |
-| Decisión env (dart-define vs dotenv) | todos |
+- [ ] P0.1–P0.5 done (Google may be “code ready + README” if SHA pending).
+- [ ] No secrets in git.
+- [ ] Adrián/Jorge can run app and see placeholders.
+- [ ] `flutter analyze` clean.
 
 ---
 
-## 6. Fase 2 (no ahora)
+## 7. Suggested first agent command
 
-Riot API, OCR/IA, iOS, ban pipeline.
+> Implement Jaime module A P0.1 app shell and theme for repo tfg per `docs/equipo/jaime-A-nucleo.md`. Only touch `lib/app`, `lib/shared`, `lib/main.dart`. Add LFG and Torneos placeholder tabs. Run `flutter analyze`. Commit `feat(app): …`.

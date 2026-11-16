@@ -27,11 +27,14 @@ Inspired by FACEIT + social discovery + Wallapop-style reviews.
 | **B — Social** | **Adrián** | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
 | **C — Tournaments** | **Jorge** | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
 
-Briefings (pass to teammates):
+Agent-ready briefs (pass the matching PDF to each person’s AI agent):
 
-- `docs/equipo/TFG-Adrian-B-Social-LFG.pdf`
-- `docs/equipo/TFG-Jorge-C-Torneos.pdf`
-- `docs/equipo/reparto.md` (global split)
+- Global protocol: `docs/equipo/reparto.md`
+- Adrián: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` (P0 LFG mocks first)
+- Jorge: `docs/equipo/TFG-Jorge-C-Torneos.pdf` (P0.1 freeze game ids first)
+- Jaime: `docs/equipo/TFG-Jaime-A-Nucleo.pdf` (P0 shell + auth)
+
+Each brief lists hard path ownership, P0→P2 ordered tasks, schemas, DoD, and a copy-paste first agent prompt.
 
 Do not merge large changes into someone else’s folders without agreement.
 
