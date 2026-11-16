@@ -4,7 +4,7 @@
 **App:** tfg · Flutter Android + Supabase  
 **Repo:** https://github.com/jaimeenguita/tfg  
 
-Los compañeros B y C dependen de tu base. Prioriza desbloquearles.
+Adrián (B) y Jorge (C) dependen de tu base. Prioriza desbloquearles.
 
 ---
 
@@ -15,7 +15,7 @@ Los compañeros B y C dependen de tu base. Prioriza desbloquearles.
 3. Auth: email/password + Google.
 4. Profile: avatar, bio, juegos favoritos + rango manual (MVP).
 5. Tabla `profiles` + RLS base; coordinación de migraciones.
-6. Contratos públicos para B y C (modelos de perfil).
+6. Contratos públicos para Adrián y Jorge (modelos de perfil).
 7. Mantener `CLAUDE.md` y convenciones de ramas.
 
 Fuera de tu ownership diario: LFG/chat/reviews (B), torneos/brackets (C). Sí revisas PRs que toquen `shared/` o Auth.
@@ -40,7 +40,7 @@ lib/features/profile/
 - [ ] Google sign-in (config Android + Supabase provider)
 - [ ] Pantalla perfil propia (editar)
 - [ ] Ver perfil ajeno (mínimo: nombre, avatar, bio, juegos)
-- [ ] Shell con rutas/tabs hacia módulos B y C (placeholders OK)
+- [ ] Shell con rutas/tabs hacia módulos de Adrián y Jorge (placeholders OK)
 - [ ] Documentar cómo B/C leen `profiles`
 
 ---
@@ -64,9 +64,9 @@ RLS: cada user CRUD su fila; lectura pública de campos de perfil necesarios par
 
 | Entrega | Para quién |
 |---|---|
-| Auth estable + sesión | B y C |
-| Seed/contrato de perfil | B y C |
-| Tab placeholders LFG / Torneos | B y C pueden mergear UI |
+| Auth estable + sesión | Adrián y Jorge |
+| Seed/contrato de perfil | Adrián y Jorge |
+| Tab placeholders LFG / Torneos | Adrián y Jorge pueden mergear UI |
 | Decisión env (dart-define vs dotenv) | todos |
 
 ---
