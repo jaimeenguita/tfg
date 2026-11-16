@@ -33,8 +33,8 @@
 | Rol | Persona | Carpetas `lib/` | Tablas Supabase (ownership) |
 |---|---|---|---|
 | **A — Núcleo / plataforma** | **Jaime** | `app/`, `shared/`, `features/auth/`, `features/profile/` | `profiles`, auth wiring |
-| **B — Social / LFG** | Compañero B | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `messages`, `reviews` |
-| **C — Torneos** | Compañero C | `features/tournaments/`, `features/games/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
+| **B — Social / LFG** | **Adrián** | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `messages`, `reviews` |
+| **C — Torneos** | **Jorge** | `features/tournaments/`, `features/games/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
 
 Cada uno es **dueño** de su carpeta y tablas: nadie mergea cambios grandes en carpetas ajenas sin avisar.
 

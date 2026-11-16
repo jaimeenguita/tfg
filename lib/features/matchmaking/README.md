@@ -1,1 +1,1 @@
-# Owner: Companion B — automatic matchmaking queue (v1)
+# Owner: Adrián (B) — automatic matchmaking queue (v1)

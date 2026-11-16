@@ -24,13 +24,13 @@ Inspired by FACEIT + social discovery + Wallapop-style reviews.
 | Role | Owner | `lib/` folders | Supabase tables (owner) |
 |---|---|---|---|
 | **A — Core** | **Jaime** | `app/`, `shared/`, `features/auth/`, `features/profile/` | `profiles` + Auth wiring |
-| **B — Social** | Compañero B | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
-| **C — Tournaments** | Compañero C | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
+| **B — Social** | **Adrián** | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
+| **C — Tournaments** | **Jorge** | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
 
-Briefings (pass B/C PDFs to teammates):
+Briefings (pass to teammates):
 
-- `docs/equipo/TFG-Companero-B-Social-LFG.pdf`
-- `docs/equipo/TFG-Companero-C-Torneos.pdf`
+- `docs/equipo/TFG-Adrian-B-Social-LFG.pdf`
+- `docs/equipo/TFG-Jorge-C-Torneos.pdf`
 - `docs/equipo/reparto.md` (global split)
 
 Do not merge large changes into someone else’s folders without agreement.

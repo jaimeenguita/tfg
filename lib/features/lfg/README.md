@@ -1,1 +1,1 @@
-# Owner: Companion B — LFG list + filters. See docs/equipo/TFG-Companero-B-Social-LFG.pdf
+# Owner: Adrián (B) — LFG list + filters. See docs/equipo/TFG-Adrian-B-Social-LFG.pdf

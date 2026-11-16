@@ -1,6 +1,6 @@
 # TFG — Guía integrante C · Juegos / Torneos / Brackets
 
-**Para:** Compañero C (sustituye este nombre por el tuyo)  
+**Para:** Jorge (integrante C)  
 **App:** tfg · Flutter Android + Supabase  
 **Repo:** https://github.com/jaimeenguita/tfg  
 **Dueño del núcleo (Auth, Profile, shell):** Jaime  
@@ -178,7 +178,7 @@ El integrante B (LFG) **depende** de tus `game_id` estables: publica pronto un s
 | Necesitas de… | Qué |
 |---|---|
 | Jaime (A) | Auth, `profiles`, navegación, tema, cliente Supabase |
-| Compañero B | Nada bloqueante para tu MVP; más adelante enlace “reseñar rival de torneo” |
+| Adrián (B) | Nada bloqueante para tu MVP; más adelante enlace “reseñar rival de torneo” |
 
 | Tú entregas a… | Qué |
 |---|---|

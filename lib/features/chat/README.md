@@ -1,1 +1,1 @@
-# Owner: Companion B — conversations + realtime messages
+# Owner: Adrián (B) — conversations + realtime messages

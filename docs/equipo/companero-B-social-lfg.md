@@ -1,6 +1,6 @@
 # TFG — Guía integrante B · Social / LFG / Chat / Reseñas
 
-**Para:** Compañero B (sustituye este nombre por el tuyo)  
+**Para:** Adrián (integrante B)  
 **App:** tfg · Flutter Android + Supabase  
 **Repo:** https://github.com/jaimeenguita/tfg  
 **Dueño del núcleo (Auth, Profile, shell):** Jaime  
@@ -187,7 +187,7 @@ lib/shared/             # cliente Supabase, theme, widgets comunes
 | Necesitas de… | Qué |
 |---|---|
 | Jaime (A) | Login funcionando, `profiles` con nombre/avatar, cliente Supabase, navegación (tabs/routes) |
-| Compañero C | Tabla/catálogo `games` (ids estables). Si no está listo: mock local con los 5 juegos y sustituir después |
+| Jorge (C) | Tabla/catálogo `games` (ids estables). Si no está listo: mock local con los 5 juegos y sustituir después |
 
 | Tú entregas a… | Qué |
 |---|---|

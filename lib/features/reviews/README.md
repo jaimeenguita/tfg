@@ -1,1 +1,1 @@
-# Owner: Companion B — stars + text reviews (optional, recommended)
+# Owner: Adrián (B) — stars + text reviews (optional, recommended)

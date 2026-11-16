@@ -9,10 +9,10 @@ Flutter **Android** app (team TFG): find teammates for competitive games, review
 | Role | Owner | Focus |
 |---|---|---|
 | A — Core | Jaime | Auth, profile, app shell, Supabase client |
-| B — Social | Companion B | LFG, chat, auto matchmaking, reviews |
-| C — Tournaments | Companion C | Games catalogue, tournaments, brackets |
+| B — Social | Adrián | LFG, chat, auto matchmaking, reviews |
+| C — Tournaments | Jorge | Games catalogue, tournaments, brackets |
 
-Brief PDFs: `docs/equipo/TFG-Companero-B-Social-LFG.pdf` and `docs/equipo/TFG-Companero-C-Torneos.pdf`.
+Brief PDFs: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` and `docs/equipo/TFG-Jorge-C-Torneos.pdf`.
 
 ## Run
 

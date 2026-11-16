@@ -186,13 +186,13 @@ def build_pdf(md_path: Path, pdf_path: Path, cover_extra: str):
 def main():
     build_pdf(
         ROOT / "companero-B-social-lfg.md",
-        ROOT / "TFG-Companero-B-Social-LFG.pdf",
-        "Integrante B — LFG, chat, match automático, reseñas",
+        ROOT / "TFG-Adrian-B-Social-LFG.pdf",
+        "Adrián (B) — LFG, chat, match automático, reseñas",
     )
     build_pdf(
         ROOT / "companero-C-torneos.md",
-        ROOT / "TFG-Companero-C-Torneos.pdf",
-        "Integrante C — Catálogo de juegos, torneos y brackets",
+        ROOT / "TFG-Jorge-C-Torneos.pdf",
+        "Jorge (C) — Catálogo de juegos, torneos y brackets",
     )
     build_pdf(
         ROOT / "jaime-A-nucleo.md",
