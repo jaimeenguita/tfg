@@ -1,0 +1,129 @@
+# TFG — tfg (competitive gaming social app)
+
+## Product
+
+Temporary name: **tfg**. Flutter **Android-only** (for now) app that helps competitive
+players find teammates, avoid toxic randoms, and run tournaments.
+
+Users can:
+
+- Find teammates via **LFG list + filters + chat** and via **automatic matchmaking**
+- Leave **optional** reviews (stars + text; recommended, not required)
+- Host/join **single-elimination bracket** tournaments
+- Keep a profile (avatar, bio, favourite games + manual ranks in MVP)
+
+Games: LoL, Valorant, EA FC, Fortnite, Rocket League (multi-game). If one game must
+lead UI/examples: **League of Legends**.
+
+Inspired by FACEIT + social discovery + Wallapop-style reviews.
+
+**Team project** (3 people). Repo: https://github.com/jaimeenguita/tfg
+
+## Team ownership (equal thirds)
+
+| Role | Owner | `lib/` folders | Supabase tables (owner) |
+|---|---|---|---|
+| **A — Core** | **Jaime** | `app/`, `shared/`, `features/auth/`, `features/profile/` | `profiles` + Auth wiring |
+| **B — Social** | Compañero B | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
+| **C — Tournaments** | Compañero C | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
+
+Briefings (pass B/C PDFs to teammates):
+
+- `docs/equipo/TFG-Companero-B-Social-LFG.pdf`
+- `docs/equipo/TFG-Companero-C-Torneos.pdf`
+- `docs/equipo/reparto.md` (global split)
+
+Do not merge large changes into someone else’s folders without agreement.
+
+## Data & backend
+
+- **Supabase** for Auth, Postgres, Storage (later screenshots). Project IDs: **TODO**.
+- Client: `supabase_flutter` with publishable/anon key only (env — never hard-code).
+- Never commit service-role keys. Never weaken RLS “to make it work”.
+- **Riot / live stats:** phase 2.
+- **AI / OCR result screenshots:** phase 2.
+
+## Stack
+
+| Layer | Choice | Notes |
+|---|---|---|
+| App | Flutter + Dart | Android only for now |
+| Backend | Supabase | Auth email/password + Google |
+| DB | Postgres (Supabase) | |
+| Storage | Supabase Storage | Phase 2 OCR uploads |
+| VCS | GitHub `jaimeenguita/tfg` | `main` + `feature/<who>-<topic>` |
+
+Exact package versions: see `pubspec.lock` after first `flutter pub get`.
+
+## Folder map
+
+```
+TFG/
+├── CLAUDE.md
+├── docs/equipo/          # team split + PDFs for B and C
+├── lib/                  # Flutter app (after create)
+│   ├── app/              # A — MaterialApp, router, theme
+│   ├── shared/           # A — supabase client, widgets
+│   └── features/
+│       ├── auth/         # A
+│       ├── profile/      # A
+│       ├── lfg/          # B
+│       ├── chat/         # B
+│       ├── matchmaking/  # B
+│       ├── reviews/      # B
+│       ├── games/        # C
+│       └── tournaments/  # C
+├── supabase/             # TODO migrations
+└── android/
+```
+
+## Commands
+
+```bash
+flutter pub get
+flutter run
+flutter analyze
+flutter test
+flutter build apk
+```
+
+## Conventions
+
+- User-facing agent replies: Spanish. Code, comments, commits, this file: English.
+- Feature-first under `lib/features/<name>/`.
+- Small widgets; no giant screens in `main.dart`.
+- Reference file: TODO after first feature lands.
+
+## Design system
+
+- TODO: tokens (colour, type, spacing) under `lib/shared/theme/`.
+- Android mobile-first; WCAG-minded contrast and touch targets.
+
+## Environment (names only)
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- Google / Riot / OCR keys: TODO when needed
+
+## Git
+
+- `main` + `feature/<a|b|c>-<topic>` (examples: `feature/a-auth-email`, `feature/b-lfg-list`).
+- Short imperative English commits.
+- No secrets in git.
+
+## MVP order
+
+1. Auth + profile (A)  
+2. LFG list/filters + chat (B)  
+3. Auto matchmaking v1 (B)  
+4. Reviews stars + text (B)  
+5. Games catalogue + bracket tournaments (C)  
+6. Later: Riot + OCR  
+
+## Known risks
+
+1. Scope vs Flutter beginners → vertical slices, stick to ownership.  
+2. Hard-coded keys → env only; rotate if leaked in chat.  
+3. Game APIs / OCR postponed → manual ranks and host-reported bracket winners in MVP.  
+4. Schema drift → agree table contracts in `docs/equipo/` before migrating.  
+5. RLS mistakes → every new table ships with policies.
