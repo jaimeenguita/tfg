@@ -27,11 +27,12 @@ With Auth (local file, gitignored):
 
 ```bash
 cp dart_defines.example.json dart_defines.json
-# fill SUPABASE_URL + SUPABASE_ANON_KEY
+# fill SUPABASE_URL, SUPABASE_ANON_KEY, optional GOOGLE_WEB_CLIENT_ID
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-Never commit real keys (`dart_defines.json` / `.env` are ignored). See `lib/features/auth/README.md`.
+Google setup checklist: `lib/features/auth/README.md`.  
+Never commit real keys (`dart_defines.json` / `.env` are ignored).
 
 ## MVP order
 

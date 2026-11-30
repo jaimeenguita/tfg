@@ -14,4 +14,18 @@ void main() {
     );
     expect(config.hasSupabase, isTrue);
   });
+
+  test('hasGoogleSignIn follows web client id', () {
+    const missing = AppConfig(
+      supabaseUrl: 'https://example.supabase.co',
+      supabaseAnonKey: 'anon-key',
+    );
+    const ready = AppConfig(
+      supabaseUrl: 'https://example.supabase.co',
+      supabaseAnonKey: 'anon-key',
+      googleWebClientId: '123.apps.googleusercontent.com',
+    );
+    expect(missing.hasGoogleSignIn, isFalse);
+    expect(ready.hasGoogleSignIn, isTrue);
+  });
 }

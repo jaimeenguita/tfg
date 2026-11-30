@@ -63,9 +63,26 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
+  Future<void> _google() async {
+    setState(() => _loading = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await widget.authRepository.signInWithGoogle();
+    } on AuthException catch (error) {
+      messenger.showSnackBar(SnackBar(content: Text(error.message)));
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('No se pudo iniciar sesión con Google.')),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final googleReady = widget.authRepository.isGoogleConfigured;
 
     return Scaffold(
       body: SafeArea(
@@ -139,6 +156,31 @@ class _LoginPageState extends State<LoginPage> {
                             : '¿No tienes cuenta? Regístrate',
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text('o', style: theme.textTheme.bodyMedium),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: _loading || !googleReady ? null : _google,
+                      icon: const Icon(Icons.g_mobiledata, size: 28),
+                      label: const Text('Continuar con Google'),
+                    ),
+                    if (!googleReady) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Google pendiente: configura GOOGLE_WEB_CLIENT_ID '
+                        '(ver lib/features/auth/README.md).',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ],
                   ],
                 ),
               ),
