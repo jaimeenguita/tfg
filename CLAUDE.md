@@ -95,7 +95,7 @@ flutter build apk
 - User-facing agent replies: Spanish. Code, comments, commits, this file: English.
 - Feature-first under `lib/features/<name>/`.
 - Small widgets; no giant screens in `main.dart`.
-- Reference file: TODO after first feature lands.
+- Reference file: `lib/app/shell/home_shell.dart` (app navigation shell).
 
 ## Design system
 
