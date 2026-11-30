@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tfg/features/games/games.dart';
+import 'package:tfg/shared/supabase/supabase_bootstrap.dart';
 
-/// Temporary home/profile tab until Auth + full profile (Jaime P0.3–P0.5).
+/// Home/profile tab. Logout appears when Supabase Auth is active.
 class ProfileHomeTab extends StatelessWidget {
   const ProfileHomeTab({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final user = SupabaseBootstrap.isInitialized
+        ? SupabaseBootstrap.client.auth.currentUser
+        : null;
 
     return FutureBuilder<List<Game>>(
       future: const LocalGamesRepository().getGames(),
@@ -21,9 +25,24 @@ class ProfileHomeTab extends StatelessWidget {
               Text('tfg', style: theme.textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                'Perfil e inicio (Jaime). Auth y edición llegan en P0.3–P0.5.',
+                user == null
+                    ? 'Modo UI sin sesión. Perfil editable: P0.5.'
+                    : 'Sesión: ${user.email ?? user.id}',
                 style: theme.textTheme.bodyMedium,
               ),
+              if (user != null) ...[
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      await SupabaseBootstrap.client.auth.signOut();
+                    },
+                    icon: const Icon(Icons.logout),
+                    label: const Text('Cerrar sesión'),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               Text('Juegos soportados', style: theme.textTheme.titleLarge),
               const SizedBox(height: 4),
@@ -43,7 +62,8 @@ class ProfileHomeTab extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
                       title: Text(game.name),
-                      subtitle: Text('id: ${game.id} · team ${game.maxTeamSize}'),
+                      subtitle:
+                          Text('id: ${game.id} · team ${game.maxTeamSize}'),
                       trailing: Text(game.shortName),
                     ),
                   ),

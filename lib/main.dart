@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tfg/app/tfg_app.dart';
+import 'package:tfg/shared/config/app_config.dart';
+import 'package:tfg/shared/supabase/supabase_bootstrap.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const TfgApp());
+
+  final config = AppConfig.fromEnvironment();
+  await SupabaseBootstrap.init(config);
+
+  runApp(TfgApp(config: config));
 }
