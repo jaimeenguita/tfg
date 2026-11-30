@@ -4,13 +4,14 @@
 
 Project ref: `uqwjjegpadswdnppsggr`.
 
+**Team rule (WhatsApp):** Jaime shares `dart_defines.json` on WhatsApp. Download it into the repo root. If you change any value, send the file back on WhatsApp to the other two. Never commit it. Full protocol: `docs/equipo/reparto.md` and `CLAUDE.md`.
+
 ```bash
-cp dart_defines.example.json dart_defines.json
-# fill SUPABASE_URL, SUPABASE_ANON_KEY, and optionally GOOGLE_WEB_CLIENT_ID
+# after receiving dart_defines.json via WhatsApp into the repo root:
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-Never commit real keys.
+Template without secrets: `dart_defines.example.json`.
 
 ## Email / password
 

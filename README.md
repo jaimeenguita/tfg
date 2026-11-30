@@ -23,16 +23,14 @@ flutter run
 
 Without Supabase keys the app opens a config screen; you can continue in **UI-only** mode.
 
-With Auth (local file, gitignored):
+With Auth: get `dart_defines.json` from Jaime on **WhatsApp**, put it in the repo root, then:
 
 ```bash
-cp dart_defines.example.json dart_defines.json
-# fill SUPABASE_URL, SUPABASE_ANON_KEY, optional GOOGLE_WEB_CLIENT_ID
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-Google setup checklist: `lib/features/auth/README.md`.  
-Never commit real keys (`dart_defines.json` / `.env` are ignored).
+If you change that file, send it again on WhatsApp to the team. Never commit it.  
+See `CLAUDE.md` / `docs/equipo/reparto.md`. Google checklist: `lib/features/auth/README.md`.
 
 ## MVP order
 

@@ -108,7 +108,21 @@ flutter build apk
 
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`
-- Google / Riot / OCR keys: TODO when needed
+- `GOOGLE_WEB_CLIENT_ID`
+- Riot / OCR keys: TODO when needed
+
+### Team workflow for `dart_defines.json` (agents must follow)
+
+Secrets are **not** in git. The shared local file is `dart_defines.json` (gitignored).
+Template only: `dart_defines.example.json`.
+
+1. **Jaime** sends the current `dart_defines.json` to Adrián and Jorge on **WhatsApp**.
+2. Each person **downloads** it into the repo root as `dart_defines.json` (same folder as `pubspec.yaml`).
+3. Run the app with:
+   `flutter run --dart-define-from-file=dart_defines.json`
+4. **Do not commit** `dart_defines.json`, `.env`, service-role keys, or Google client secrets.
+5. If anyone **changes** a value in `dart_defines.json` (new key, rotated anon key, new Google Web client id), they must **send the updated file back on WhatsApp** to the other two so everyone stays in sync.
+6. AI agents: never invent keys; never paste real key values into commits, PRs, or docs. If `dart_defines.json` is missing, tell the human to get it from WhatsApp / Jaime.
 
 ## Git
 

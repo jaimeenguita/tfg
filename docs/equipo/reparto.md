@@ -11,8 +11,44 @@
 3. Ejecutar tareas en orden: **P0 → P1 → P2**. No saltarse la P0.
 4. Tocar **solo** las rutas de su ownership. Si hace falta otra carpeta: PARAR y documentar la petición.
 5. Commits pequeños en inglés: `feat(scope): …` / `fix(scope): …`.
-6. Nunca hardcodear la service-role key de Supabase ni subir `.env`.
+6. Nunca hardcodear la service-role key de Supabase ni subir `.env` / `dart_defines.json`.
 7. Fase 2 (API Riot, OCR/IA de capturas) **fuera de alcance** hasta que lo diga el equipo.
+
+## Credenciales locales (`dart_defines.json`) — obligatorio para agentes
+
+Las keys **no están en GitHub**. Se comparten por **WhatsApp** entre Jaime, Adrián y Jorge.
+
+### Qué hacer al clonar / al empezar
+
+1. Pedir a Jaime (o al último que lo actualizó) el archivo `dart_defines.json` por WhatsApp.
+2. Descargarlo en la **raíz del repo** (junto a `pubspec.yaml`), con ese nombre exacto.
+3. Lanzar siempre así:
+
+```bash
+flutter run --dart-define-from-file=dart_defines.json
+```
+
+4. El archivo está en `.gitignore`. **Nunca** hacer `git add dart_defines.json`.
+
+### Si alguien cambia una key
+
+- Actualiza su `dart_defines.json` local.
+- **Vuelve a enviarlo por WhatsApp** a los otros dos.
+- Los demás sustituyen su copia local por la nueva.
+
+### Qué hay dentro (nombres, no valores)
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (publishable/anon — nunca `service_role`)
+- `GOOGLE_WEB_CLIENT_ID` (cliente OAuth **Web**, no el Android)
+
+Plantilla sin secretos: `dart_defines.example.json`.
+
+### Agentes de IA
+
+- Si falta `dart_defines.json` → indicar al humano que lo baje de WhatsApp; no inventar keys.
+- No pegar valores reales en commits, PRs, README ni chats de código.
+- No pedir ni escribir el Client Secret de Google en el repo (solo en el dashboard de Supabase).
 
 ## Personas y ownership (no reasignar)
 
@@ -30,18 +66,16 @@ Lectura compartida: todos pueden **leer** campos públicos de `profiles` y `game
 - Matchmaking: (1) lista LFG + filtros + chat · (2) cola de emparejamiento automático.
 - Reseñas: estrellas 1–5 + texto; **recomendadas, no obligatorias**.
 - Torneos: **brackets de eliminación simple**.
-- Auth: email/password + Google (Jaime).
-- Credenciales Supabase: **TODO** — nombres de env `SUPABASE_URL`, `SUPABASE_ANON_KEY`; hasta entonces usar **mocks locales**.
+- Auth: email/password + Google (Jaime) ya en `main`.
+- Credenciales: ver sección **Credenciales locales (`dart_defines.json`)** arriba (WhatsApp).
 
-## Trabajo en paralelo (empezar ya)
+## Trabajo en paralelo (estado actual)
 
-| Persona | Empezar ahora (sin Auth) | Bloqueado hasta Auth de Jaime |
-|---|---|---|
-| Adrián | UI LFG + modelos + filtros con mock; shell de chat | Persistencia Supabase; Realtime |
-| Jorge | Seed `games` + selector; lista/crear torneo con mocks | Persistencia; RLS; `host_id` real |
-| Jaime | Auth + `profiles` + shell con tabs | — |
-
-**Ruta crítica:** Jorge debe publicar **ids estables de juego** cuanto antes (`lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`) para que Adrián no invente ids en los filtros.
+| Persona | Siguiente |
+|---|---|
+| Jaime (A) | P0 núcleo hecho (shell, auth, Google, profiles) |
+| Adrián (B) | P0 LFG / chat / match / reseñas (usar `GameIds` + Auth real con `dart_defines.json`) |
+| Jorge (C) | P0.2+ selector y torneos/brackets (`games` seed ya en `main`) |
 
 ## Procedimiento Git (cada feature)
 
