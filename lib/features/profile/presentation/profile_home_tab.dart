@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tfg/features/auth/data/auth_repository.dart';
 import 'package:tfg/features/games/games.dart';
 import 'package:tfg/features/profile/data/profile_repository.dart';
 import 'package:tfg/features/profile/domain/profile_summary.dart';
@@ -114,7 +115,7 @@ class _ProfileHomeTabState extends State<ProfileHomeTab> {
                     ),
                     OutlinedButton.icon(
                       onPressed: () async {
-                        await SupabaseBootstrap.client.auth.signOut();
+                        await AuthRepository().signOut();
                       },
                       icon: const Icon(Icons.logout),
                       label: const Text('Cerrar sesión'),

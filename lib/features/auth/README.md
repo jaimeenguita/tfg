@@ -1,35 +1,62 @@
 # Auth (owner: Jaime, module A)
 
-## P0.2–P0.3
-
-- `AppConfig` + `SupabaseBootstrap` live under `lib/shared/`.
-- Email/password via `AuthRepository`.
-- `AuthGate`: missing config → login → shell.
-
 ## Run with Supabase
 
 Project ref: `uqwjjegpadswdnppsggr`.
 
 ```bash
 cp dart_defines.example.json dart_defines.json
-# put URL + publishable/anon key in dart_defines.json (gitignored)
+# fill SUPABASE_URL, SUPABASE_ANON_KEY, and optionally GOOGLE_WEB_CLIENT_ID
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
 Never commit real keys.
 
+## Email / password
+
+Enabled via Supabase Auth. For local testing you can disable **Confirm email** in  
+Dashboard → Authentication → Providers → Email.
+
+## Google Sign-In (P0.4) — checklist
+
+Code is ready (`AuthRepository.signInWithGoogle`). You still need Google Cloud + Supabase provider config.
+
+### Android values for this app
+
+| Campo | Valor |
+|---|---|
+| Package name | `com.tfg.app.tfg` |
+| Debug SHA-1 | `74:FE:BF:8E:1A:B8:CC:7D:78:13:ED:A6:A5:50:C7:ED:81:52:CB:8A` |
+
+Regenerate SHA-1 if needed:
+
+```bash
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+```
+
+### Steps (human / once)
+
+1. [Google Cloud Console](https://console.cloud.google.com/) → create/select a project.
+2. APIs & Services → Credentials:
+   - Create **OAuth client ID → Android** (`com.tfg.app.tfg` + SHA-1 above).
+   - Create **OAuth client ID → Web application** (this is `GOOGLE_WEB_CLIENT_ID`).
+3. Supabase Dashboard → Authentication → Providers → **Google** → Enable.
+   - Paste the **Web** client ID (and secret if the dashboard asks for client secret from the Web client).
+   - Add the Web client ID under authorized Client IDs if the UI has that field.
+4. Put the Web client ID in local `dart_defines.json`:
+
+```json
+{
+  "SUPABASE_URL": "https://uqwjjegpadswdnppsggr.supabase.co",
+  "SUPABASE_ANON_KEY": "…",
+  "GOOGLE_WEB_CLIENT_ID": "xxxxx.apps.googleusercontent.com"
+}
+```
+
+5. `flutter run --dart-define-from-file=dart_defines.json` → botón **Continuar con Google**.
+
+Until step 4, the Google button stays disabled with a hint on the login screen.
+
 ## Without keys
 
-`flutter run` shows **Configuración pendiente**. Use **Continuar en modo UI (sin Auth)** for local UI work.
-
-## Dashboard checklist (when project exists)
-
-1. Create Supabase project.
-2. Auth → Providers → Email enabled.
-3. For local/dev, optionally disable “Confirm email” while testing.
-4. Pass URL + anon/publishable key via `--dart-define`.
-
-## Next
-
-- P0.4 Google Sign-In
-- P0.5 `profiles` table + edit screen
+`flutter run` (no defines) → config screen → **Continuar en modo UI**.
