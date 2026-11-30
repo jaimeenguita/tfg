@@ -8,13 +8,15 @@
 
 ## Run with Supabase
 
+Project ref: `uqwjjegpadswdnppsggr`.
+
 ```bash
-flutter run \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_OR_PUBLISHABLE_KEY
+cp dart_defines.example.json dart_defines.json
+# put URL + publishable/anon key in dart_defines.json (gitignored)
+flutter run --dart-define-from-file=dart_defines.json
 ```
 
-Never commit real keys. Project id is still team TODO.
+Never commit real keys.
 
 ## Without keys
 

@@ -23,15 +23,15 @@ flutter run
 
 Without Supabase keys the app opens a config screen; you can continue in **UI-only** mode.
 
-With Auth:
+With Auth (local file, gitignored):
 
 ```bash
-flutter run \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_OR_PUBLISHABLE_KEY
+cp dart_defines.example.json dart_defines.json
+# fill SUPABASE_URL + SUPABASE_ANON_KEY
+flutter run --dart-define-from-file=dart_defines.json
 ```
 
-Never commit real keys. See `lib/features/auth/README.md`.
+Never commit real keys (`dart_defines.json` / `.env` are ignored). See `lib/features/auth/README.md`.
 
 ## MVP order
 

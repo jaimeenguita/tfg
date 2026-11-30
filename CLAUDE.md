@@ -40,8 +40,10 @@ Do not merge large changes into someone else’s folders without agreement.
 
 ## Data & backend
 
-- **Supabase** for Auth, Postgres, Storage (later screenshots). Project IDs: **TODO**.
-- Client: `supabase_flutter` with publishable/anon key only (env — never hard-code).
+- **Supabase** for Auth, Postgres, Storage (later screenshots).
+  Project ref: `uqwjjegpadswdnppsggr` (URL host only; keys stay local).
+- Client: `supabase_flutter` with publishable/anon key only via
+  `--dart-define-from-file=dart_defines.json` (file gitignored — never hard-code).
 - Never commit service-role keys. Never weaken RLS “to make it work”.
 - **Riot / live stats:** phase 2.
 - **AI / OCR result screenshots:** phase 2.

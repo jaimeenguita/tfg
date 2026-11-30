@@ -51,6 +51,9 @@ app.*.map.json
 .env
 .env.*
 !.env.example
+dart_defines.json
+*.dart_defines.json
+!dart_defines.example.json
 
 # Cursor
 .cursor/
