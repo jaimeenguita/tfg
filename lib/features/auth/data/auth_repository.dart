@@ -1,4 +1,3 @@
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tfg/shared/auth/google_sign_in_bootstrap.dart';
 import 'package:tfg/shared/supabase/supabase_bootstrap.dart';
@@ -9,8 +8,6 @@ class AuthRepository {
       : _client = client ?? SupabaseBootstrap.client;
 
   final SupabaseClient _client;
-
-  static const _googleScopes = ['email', 'profile'];
 
   User? get currentUser => _client.auth.currentUser;
 
@@ -41,28 +38,32 @@ class AuthRepository {
       );
     }
 
-    final googleUser = await GoogleSignIn.instance.authenticate();
-    final idToken = googleUser.authentication.idToken;
+    final googleUser = await GoogleSignInBootstrap.instance.signIn();
+    if (googleUser == null) {
+      throw const AuthException('Inicio con Google cancelado.');
+    }
+
+    final googleAuth = await googleUser.authentication;
+    final idToken = googleAuth.idToken;
+    final accessToken = googleAuth.accessToken;
+
     if (idToken == null) {
       throw const AuthException('Google no devolvió un ID token.');
     }
-
-    final authorization =
-        await googleUser.authorizationClient.authorizationForScopes(
-              _googleScopes,
-            ) ??
-            await googleUser.authorizationClient.authorizeScopes(_googleScopes);
+    if (accessToken == null) {
+      throw const AuthException('Google no devolvió un access token.');
+    }
 
     return _client.auth.signInWithIdToken(
       provider: OAuthProvider.google,
       idToken: idToken,
-      accessToken: authorization.accessToken,
+      accessToken: accessToken,
     );
   }
 
   Future<void> signOut() async {
     if (GoogleSignInBootstrap.isInitialized) {
-      await GoogleSignIn.instance.signOut();
+      await GoogleSignInBootstrap.instance.signOut();
     }
     await _client.auth.signOut();
   }

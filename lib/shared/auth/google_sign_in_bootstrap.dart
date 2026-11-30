@@ -1,21 +1,29 @@
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tfg/shared/config/app_config.dart';
 
-/// Initializes [GoogleSignIn] once when a Web client ID is configured.
+/// Holds a configured [GoogleSignIn] when a Web client ID is present.
 abstract final class GoogleSignInBootstrap {
-  static bool _initialized = false;
+  static GoogleSignIn? _instance;
 
-  static bool get isInitialized => _initialized;
+  static bool get isInitialized => _instance != null;
+
+  static GoogleSignIn get instance {
+    final value = _instance;
+    if (value == null) {
+      throw StateError('GoogleSignIn is not configured.');
+    }
+    return value;
+  }
 
   static Future<void> init(AppConfig config) async {
     if (!config.hasGoogleSignIn) {
-      _initialized = false;
+      _instance = null;
       return;
     }
 
-    await GoogleSignIn.instance.initialize(
+    _instance = GoogleSignIn(
+      scopes: const ['email', 'profile'],
       serverClientId: config.googleWebClientId.trim(),
     );
-    _initialized = true;
   }
 }

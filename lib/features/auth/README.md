@@ -57,6 +57,16 @@ keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -sto
 
 Until step 4, the Google button stays disabled with a hint on the login screen.
 
+### Troubleshooting
+
+- Emulator must have a **Google account**: Settings → Passwords & accounts → Add account → Google.
+- Prefer an AVD with **Google Play** (`google_apis_playstore`). The plugin is pinned to
+  `google_sign_in` **6.x** because 7.x Credential Manager often fails on non-Play emulators
+  (`No credentials available` even with an account).
+- “Error 10 / DEVELOPER_ERROR”: wrong SHA-1 or package on the Android OAuth client.
+- Supabase rejects token: Client ID in Supabase must be the **Web** client, not Android.
+- Button still disabled: missing `GOOGLE_WEB_CLIENT_ID` or app not launched with `--dart-define-from-file`.
+
 ## Without keys
 
 `flutter run` (no defines) → config screen → **Continuar en modo UI**.

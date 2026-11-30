@@ -70,9 +70,10 @@ class _LoginPageState extends State<LoginPage> {
       await widget.authRepository.signInWithGoogle();
     } on AuthException catch (error) {
       messenger.showSnackBar(SnackBar(content: Text(error.message)));
-    } catch (_) {
+    } catch (error, stack) {
+      debugPrint('Google sign-in failed: $error\n$stack');
       messenger.showSnackBar(
-        const SnackBar(content: Text('No se pudo iniciar sesión con Google.')),
+        SnackBar(content: Text('Google falló: $error')),
       );
     } finally {
       if (mounted) setState(() => _loading = false);
