@@ -1,6 +1,14 @@
-# Supabase migrations / policies — TODO (project id TBD)
+# Supabase
 
-App client wiring (Jaime P0.2): `lib/shared/supabase/supabase_bootstrap.dart`.
+Project ref: `uqwjjegpadswdnppsggr` (eu-west-3).
 
-Pass keys only via `--dart-define` (see `lib/features/auth/README.md`). Never commit
-service-role keys.
+App client: `lib/shared/supabase/supabase_bootstrap.dart`  
+Keys: local `dart_defines.json` only (see `dart_defines.example.json`).
+
+## Migrations
+
+| File | Owner | Notes |
+|---|---|---|
+| `migrations/20261130120000_create_profiles.sql` | Jaime | `profiles` + RLS + signup trigger |
+
+Jorge/Adrián: add your table migrations here; do not weaken RLS.
