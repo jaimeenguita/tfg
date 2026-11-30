@@ -27,12 +27,13 @@ Inspired by FACEIT + social discovery + Wallapop-style reviews.
 | **B — Social** | **Adrián** | `features/lfg/`, `features/chat/`, `features/matchmaking/`, `features/reviews/` | `lfg_posts`, `conversations`, `conversation_members`, `messages`, `match_queue`, `reviews` |
 | **C — Tournaments** | **Jorge** | `features/games/`, `features/tournaments/` | `games`, `tournaments`, `tournament_players`, `bracket_matches` |
 
-Agent-ready briefs (pass the matching PDF to each person’s AI agent):
+Agent-ready briefs (pass the matching PDF / MD to each person’s AI agent):
 
+- Onboarding: `docs/equipo/ONBOARDING-agentes.md` (WhatsApp `dart_defines.json` + current status)
 - Global protocol: `docs/equipo/reparto.md`
-- Adrián: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` (P0 LFG mocks first)
-- Jorge: `docs/equipo/TFG-Jorge-C-Torneos.pdf` (P0.1 freeze game ids first)
-- Jaime: `docs/equipo/TFG-Jaime-A-Nucleo.pdf` (P0 shell + auth)
+- Adrián: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` (start P0.1 LFG)
+- Jorge: `docs/equipo/TFG-Jorge-C-Torneos.pdf` (P0.1 done → start P0.2)
+- Jaime: `docs/equipo/TFG-Jaime-A-Nucleo.pdf` (P0 core done on `main`)
 
 Each brief lists hard path ownership, P0→P2 ordered tasks, schemas, DoD, and a copy-paste first agent prompt.
 

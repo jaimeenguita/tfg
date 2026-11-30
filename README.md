@@ -12,25 +12,21 @@ Flutter **Android** app (team TFG): find teammates for competitive games, review
 | B — Social | Adrián | LFG, chat, auto matchmaking, reviews |
 | C — Tournaments | Jorge | Games catalogue, tournaments, brackets |
 
-Brief PDFs: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` and `docs/equipo/TFG-Jorge-C-Torneos.pdf`.
+**Start here (Adrián / Jorge + AI agents):** `docs/equipo/ONBOARDING-agentes.md`  
+Briefs: `docs/equipo/TFG-Adrian-B-Social-LFG.pdf` · `docs/equipo/TFG-Jorge-C-Torneos.pdf`  
+Rules: `docs/equipo/reparto.md`
 
 ## Run
 
 ```bash
+git pull
 flutter pub get
-flutter run
-```
-
-Without Supabase keys the app opens a config screen; you can continue in **UI-only** mode.
-
-With Auth: get `dart_defines.json` from Jaime on **WhatsApp**, put it in the repo root, then:
-
-```bash
+# put dart_defines.json from WhatsApp in the repo root (never commit it)
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-If you change that file, send it again on WhatsApp to the team. Never commit it.  
-See `CLAUDE.md` / `docs/equipo/reparto.md`. Google checklist: `lib/features/auth/README.md`.
+If you change `dart_defines.json`, send it again on WhatsApp to the team.  
+Without the file, the app shows a config screen / UI-only mode.
 
 ## MVP order
 

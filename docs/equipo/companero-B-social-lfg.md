@@ -3,7 +3,15 @@
 **Pasa este documento completo al agente de IA de programación.**  
 **Dueño humano:** Adrián  
 **Repo:** https://github.com/jaimeenguita/tfg  
-**Leer antes:** `docs/equipo/reparto.md`
+**Leer antes:** `docs/equipo/ONBOARDING-agentes.md` + `docs/equipo/reparto.md`
+
+### Arranque rápido (WhatsApp + git)
+
+1. `git pull` en `main`.
+2. Recibir `dart_defines.json` de Jaime por WhatsApp → guardarlo en la raíz del repo (gitignored).
+3. `flutter run --dart-define-from-file=dart_defines.json`
+4. Si cambias el JSON → reenviarlo por WhatsApp al equipo.
+5. Núcleo listo: Auth, perfiles, tabs LFG/Torneos, `GameIds` en `package:tfg/features/games/games.dart`.
 
 ---
 
@@ -32,9 +40,9 @@ lib/app/                  # Jaime — rutas si dejó hooks; si no, navegación l
 **NO debes:**
 
 - Editar `features/auth/`, el schema de `features/profile/`, `features/tournaments/` ni el catálogo fuente de Jorge.
-- Inventar `game_id` permanentes. Usa: `lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`. Si Jorge aún no tiene seed: const temporal en tu feature con `// TODO(adrian): sustituir por catálogo de Jorge`.
+- Inventar `game_id`. Usa `GameIds` / `LocalGamesRepository` de Jorge (`import 'package:tfg/features/games/games.dart';`).
 - Implementar Riot API, OCR, iOS ni sistemas de ban.
-- Subir secrets, service-role keys ni `.env`.
+- Subir secrets, `dart_defines.json`, service-role keys ni `.env`.
 - Reordenar o saltarte las tareas **P0**.
 
 **Idioma:** código/comentarios/commits en **inglés**; textos de UI en **español**.
@@ -49,16 +57,17 @@ Que los jugadores puedan: (1) publicar/buscar anuncios LFG con filtros, (2) chat
 
 ## 2. Procedimiento (cada sesión)
 
-1. `git checkout main && git pull`
-2. `git checkout -b feature/b-<tema>` (un tema por rama)
-3. `flutter pub get`
-4. Implementar la **siguiente tarea P0 pendiente** (luego P1, luego P2)
-5. `flutter analyze`
-6. Commit solo de tus rutas: `feat(lfg): …` / `feat(chat): …` / etc.
-7. Push; PR o merge tras revisión de Adrián
-8. Indicar en la descripción del PR qué ítems de la checklist quedan hechos
+1. Confirmar `dart_defines.json` en la raíz (WhatsApp). Si falta → pedirlo; no inventar keys.
+2. `git checkout main && git pull`
+3. `git checkout -b feature/b-<tema>` (un tema por rama)
+4. `flutter pub get`
+5. Implementar la **siguiente tarea P0 pendiente** (luego P1, luego P2)
+6. `flutter analyze`
+7. Commit solo de tus rutas: `feat(lfg): …` / `feat(chat): …` / etc.
+8. Push; PR o merge tras revisión de Adrián
+9. Indicar en la descripción del PR qué ítems de la checklist quedan hechos
 
-Si Auth/Supabase no está listo: **repositorios mock en memoria** detrás de interfaces (`LfgRepository`, etc.) para poder cambiar a Supabase cambiando una clase.
+Auth/Supabase del núcleo **ya existen**. Puedes usar sesión real. Para P0 de UI sigue siendo válido mockear *tus* tablas detrás de interfaces (`LfgRepository`, etc.) hasta que hagas migraciones P1.
 
 ---
 
@@ -201,4 +210,4 @@ Riot, OCR, brackets de torneo, UI de Auth, editar catálogo de Jorge, iOS.
 
 ## 10. Primer prompt para el agente (copiar/pegar)
 
-> Implementa el módulo B de Adrián P0.1, luego P0.2, luego P0.3 del repo tfg. Sigue `docs/equipo/companero-B-social-lfg.md` al pie de la letra. Solo toca `lib/features/lfg|chat|matchmaking|reviews`. Usa datos mock. Ejecuta `flutter analyze`. Commit con `feat(lfg): …`.
+> Lee `docs/equipo/ONBOARDING-agentes.md` y `docs/equipo/companero-B-social-lfg.md`. Confirma que existe `dart_defines.json` (WhatsApp; no inventes keys). Implementa Adrián módulo B P0.1 → P0.2 → P0.3. Solo toca `lib/features/lfg|chat|matchmaking|reviews`. Usa `GameIds` de Jorge. Ejecuta `flutter analyze`. Commit con `feat(lfg): …`.

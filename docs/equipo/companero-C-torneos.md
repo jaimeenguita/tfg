@@ -3,7 +3,15 @@
 **Pasa este documento completo al agente de IA de programación.**  
 **Dueño humano:** Jorge  
 **Repo:** https://github.com/jaimeenguita/tfg  
-**Leer antes:** `docs/equipo/reparto.md`
+**Leer antes:** `docs/equipo/ONBOARDING-agentes.md` + `docs/equipo/reparto.md`
+
+### Arranque rápido (WhatsApp + git)
+
+1. `git pull` en `main`.
+2. Recibir `dart_defines.json` de Jaime por WhatsApp → raíz del repo (gitignored).
+3. `flutter run --dart-define-from-file=dart_defines.json`
+4. Si cambias el JSON → reenviarlo por WhatsApp.
+5. **P0.1 (seed de juegos) YA ESTÁ EN `main`.** Empieza en **P0.2** (selector) y sigue P0.3–P0.5.
 
 ---
 
@@ -31,8 +39,9 @@ lib/app/                # Jaime — hooks de rutas si existen
 - Editar Auth, schema de Profile, LFG, chat, matchmaking ni reseñas.
 - Implementar Riot API, OCR/IA de capturas ni bans (solo `// TODO(phase2): …`).
 - Cambiar tablas de Adrián.
-- Subir secrets o `.env`.
-- Saltarte la **P0** — sobre todo el seed de juegos (Adrián depende de ids estables).
+- Subir secrets, `dart_defines.json` o `.env`.
+- Renombrar los `GameIds` ya congelados en `main`.
+- Rehacer P0.1 si ya está mergeado; continúa en P0.2+.
 
 **Idioma:** código/comentarios/commits en **inglés**; UI en **español**.
 
@@ -46,38 +55,27 @@ lib/app/                # Jaime — hooks de rutas si existen
 
 ## 2. Procedimiento (cada sesión)
 
-1. `git checkout main && git pull`
-2. `git checkout -b feature/c-<tema>`
-3. `flutter pub get`
-4. Siguiente tarea **P0** pendiente (luego P1, P2)
-5. `flutter analyze`
-6. Commit solo rutas propias: `feat(games): …` / `feat(tournaments): …`
-7. Push; PR / merge humano
-8. Tras P0.1, **avisar a Adrián** de que los game ids están congelados
+1. Confirmar `dart_defines.json` (WhatsApp). Si falta → pedirlo; no inventar keys.
+2. `git checkout main && git pull`
+3. `git checkout -b feature/c-<tema>`
+4. `flutter pub get`
+5. Siguiente tarea **P0** pendiente empezando en **P0.2** (luego P1, P2)
+6. `flutter analyze`
+7. Commit solo rutas propias: `feat(games): …` / `feat(tournaments): …`
+8. Push; PR / merge humano
 
-Sin Auth/Supabase: mocks detrás de interfaces (`GamesRepository`, `TournamentRepository`).
+Auth/Supabase del núcleo **ya existen**. Puedes usar `auth.uid()` real en P1. Para UI de torneos en P0, mocks detrás de interfaces siguen OK.
 
 ---
 
 ## 3. HACER YA — P0 (inmediato)
 
-### P0.1 — Seed de juegos + IDs estables (**máxima prioridad del equipo**)
+### P0.1 — Seed de juegos + IDs estables — **HECHO en `main`**
 
-Catálogo con **exactamente** estos ids (no renombrar):
+No reimplementar. Usar `package:tfg/features/games/games.dart` (`GameIds`, `LocalGamesRepository`, `seedGames`).  
+Ids congelados: `lol`, `valorant`, `ea_fc`, `fortnite`, `rocket_league`.
 
-| `id` | `name` | `maxTeamSize` (pista MVP) |
-|---|---|---|
-| `lol` | League of Legends | 5 |
-| `valorant` | Valorant | 5 |
-| `ea_fc` | EA FC | 1 u 11 (elige uno; documenta) |
-| `fortnite` | Fortnite | 4 |
-| `rocket_league` | Rocket League | 3 |
-
-- Seed en `lib/features/games/` (lista const + sync Supabase opcional después).
-- Exportar modelo `Game` + `GamesRepository` / `getGames()`.
-- Hecho si: Adrián puede importar tu lista (o copiar ids con seguridad). Documentar en `lib/features/games/README.md`.
-
-### P0.2 — Widget selector de juego
+### P0.2 — Widget selector de juego (**empezar aquí**)
 
 - Dropdown o bottom sheet reutilizable (icono opcional).
 - Hecho si: usable desde demo en `features/games/` o formulario crear torneo.
@@ -207,4 +205,4 @@ LFG/chat/reseñas/Auth UI, Riot, OCR, iOS, schema de Adrián.
 
 ## 11. Primer prompt para el agente (copiar/pegar)
 
-> Implementa el módulo C de Jorge P0.1 y luego P0.2 del repo tfg. Sigue `docs/equipo/companero-C-torneos.md` al pie de la letra. Solo toca `lib/features/games` (y después tournaments). Congela ids lol/valorant/ea_fc/fortnite/rocket_league. Ejecuta `flutter analyze`. Commit con `feat(games): …`.
+> Lee `docs/equipo/ONBOARDING-agentes.md` y `docs/equipo/companero-C-torneos.md`. Confirma `dart_defines.json` (WhatsApp; no inventes keys). P0.1 ya está en main: implementa Jorge P0.2 (selector) y luego P0.3. Solo toca `lib/features/games` y `lib/features/tournaments`. Ejecuta `flutter analyze`. Commit con `feat(games): …` / `feat(tournaments): …`.
