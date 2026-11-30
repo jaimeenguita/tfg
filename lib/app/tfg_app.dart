@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tfg/app/shell/home_shell.dart';
+import 'package:tfg/features/auth/presentation/auth_gate.dart';
+import 'package:tfg/shared/config/app_config.dart';
 import 'package:tfg/shared/theme/app_theme.dart';
 
 /// Root [MaterialApp] for tfg (module A).
 class TfgApp extends StatelessWidget {
-  const TfgApp({super.key});
+  const TfgApp({super.key, required this.config});
+
+  final AppConfig config;
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,7 @@ class TfgApp extends StatelessWidget {
       title: 'tfg',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const HomeShell(),
+      home: AuthGate(config: config),
     );
   }
 }

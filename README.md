@@ -21,7 +21,17 @@ flutter pub get
 flutter run
 ```
 
-Supabase project IDs and keys: local env only (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). See `CLAUDE.md`.
+Without Supabase keys the app opens a config screen; you can continue in **UI-only** mode.
+
+With Auth:
+
+```bash
+flutter run \
+  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_OR_PUBLISHABLE_KEY
+```
+
+Never commit real keys. See `lib/features/auth/README.md`.
 
 ## MVP order
 
